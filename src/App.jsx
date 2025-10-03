@@ -1,23 +1,20 @@
-
 import { Route, Routes } from 'react-router'
 import './App.css'
 import { Movies } from './pages/Movies'
 import { SearchPages } from './pages/SearchPages'
 import { TVseries } from './pages/TVseries'
-import { MyBottomNav } from './components/MyBottomNav'
+import { MyLayout } from './components/MyLayout'
 
 function App() {
 
   return (
-   <>
-      <Routes >
-        <Route path='/' element={<MyBottomNav />}>
-          <Route path="movies" element={<Movies />} />
-          <Route path="searchpages" element={<SearchPages />} />
-          <Route path="tvseries" element={<TVseries />} />                
+    <Routes>
+      <Route path='/' element={<MyLayout />}>
+        <Route path="/" element={<Movies />} />
+        <Route path="tvseries" element={<TVseries />} />
+        <Route path="searchpages" element={<SearchPages />} />
       </Route>
-      </Routes>
-    </>
+    </Routes>
   )
 }
 

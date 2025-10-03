@@ -1,10 +1,15 @@
 import React from 'react'
+import { TVseries } from './TVseries'
+import Grid from '@mui/material/Grid'
+import { PageLayout } from '../components/PageLayout'
 
 export const SearchPages = () => {
   return (
-    <div>
-      Search...
-    </div>
+    <PageLayout title='SearchPages'>
+      <Grid>
+        {'...adatok'}
+      </Grid>
+    </PageLayout>
   )
 }
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import * as React from 'react'
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box'
@@ -11,29 +11,26 @@ import { MdOutlineTv } from "react-icons/md";
 
 
 export const MyBottomNav = () => {
-    const[value, Setvalue] = React.useState(0)
-    const navigate=useNavigate()
+    const [value, setValue] = React.useState(0)
+    const navigate = useNavigate()
 
-    const handleChange=(event,newValue)=>{
+    const handleChange = (event, newValue) => {
         setValue(newValue)
         console.log(newValue);
 
-        if(newValue==0) navigate('/')
-        if(newValue==1) navigate('/tvseries')
-        if(newValue==2) navigate('/tvseries')
-        
+        if (newValue == 0) navigate('/')
+        if (newValue == 1) navigate('/tvseries')
+        if (newValue == 2) navigate('/searchpages')
+
     }
     return (
-        <Box sx={{ width: 500, position:"fixed",bottom:0}}>
-            <BottomNavigation
-                showLabels
-                value={value}
-                onChange={handleChange}
-                
-            >
-                <BottomNavigationAction label="Movies" icon={<MdMovie/>} />
-                <BottomNavigationAction label="TVseries" icon={<FaSearch />} />
-                <BottomNavigationAction label="Search" icon={<MdOutlineTv />} />
+        <Box sx={{ width: '100%', position: "fixed", bottom: 0 }}>
+            <BottomNavigation showLabels value={value} onChange={handleChange} sx={{ bgcolor: "#5b21b6", color: "white" }}>
+
+
+                <BottomNavigationAction label="Movies" icon={<MdMovie sx={{ color: "green" }} />} />
+                <BottomNavigationAction label="TVseries" icon={<MdOutlineTv sx={{ color: "green" }} />} />
+                <BottomNavigationAction label="Search" icon={<FaSearch sx={{ color: "green" }} />} />
             </BottomNavigation>
         </Box>
     )
